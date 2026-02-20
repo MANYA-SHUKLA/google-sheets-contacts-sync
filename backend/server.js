@@ -30,6 +30,26 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument, {
 
 app.use('/api/sync', syncRoutes);
 
+app.get('/', (req, res) => {
+  res.send(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Google Sheets Contacts Sync API</title>
+    </head>
+    <body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0d9488,#6366f1);font-family:system-ui,-apple-system,sans-serif;">
+      <div style="text-align:center;color:#fff;">
+        <h1 style="font-size:2rem;margin-bottom:0.5rem;">Google Sheets Contacts Sync API</h1>
+        <p style="font-size:1.1rem;opacity:0.9;margin-bottom:2rem;">The backend server is up and running 🚀</p>
+        <p style="font-size:0.95rem;opacity:0.75;">Made with ❤️ by Manya Shukla © 2026</p>
+      </div>
+    </body>
+    </html>
+  `);
+});
+
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'OK', message: 'Server is running' });
 });

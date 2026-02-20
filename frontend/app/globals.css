@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --color-surface: #fafaf9;
+  --color-surface-elevated: #ffffff;
+  --color-border: #e7e5e4;
+  --color-border-focus: #0d9488;
+  --color-text: #1c1917;
+  --color-text-muted: #78716c;
+  --color-primary: #0d9488;
+  --color-primary-hover: #0f766e;
+  --color-primary-muted: #ccfbf1;
+  --color-success: #059669;
+  --color-success-muted: #d1fae5;
+  --color-warning: #d97706;
+  --color-warning-muted: #fef3c7;
+  --color-error: #dc2626;
+  --color-error-muted: #fee2e2;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-card-hover: 0 25px 50px -12px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.04);
+  --radius-input: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-pill: 9999px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(8px, -8px) rotate(2deg); }
+  66% { transform: translate(-6px, 6px) rotate(-2deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-10px, -15px) scale(1.02); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(13, 148, 136, 0.2); }
+  50% { box-shadow: 0 0 35px rgba(13, 148, 136, 0.35); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+}
+
+@layer components {
+  .input-base {
+    @apply w-full rounded-[var(--radius-input)] border bg-white px-3.5 py-2.5 text-[15px] transition-all duration-200;
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-sm);
+  }
+  .input-base::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.8;
+  }
+  .input-base:hover:not(:disabled) {
+    border-color: #d6d3d1;
+  }
+  .input-base:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-[var(--radius-input)] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 active:scale-[0.98];
+    background: var(--color-primary);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+  }
+  .btn-primary:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+  .card {
+    background: var(--color-surface-elevated);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border);
+  }
+  .card-hover {
+    transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+  }
+  .card-hover:hover {
+    box-shadow: var(--shadow-card-hover);
+    border-color: rgba(13, 148, 136, 0.25);
+    transform: translateY(-4px);
+  }
+  .float-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.4;
+    pointer-events: none;
+    animation: float-slow 8s ease-in-out infinite;
+  }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-fade-in-up {
+    opacity: 0;
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+  .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+  .hover-lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.08);
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px -5px rgba(13, 148, 136, 0.4);
+  }
+  .badge-success {
+    @apply rounded-full px-2.5 py-0.5 text-xs font-medium;
+    background: var(--color-success-muted);
+    color: #047857;
+  }
+  .badge-warning {
+    @apply rounded-full px-2.5 py-0.5 text-xs font-medium;
+    background: var(--color-warning-muted);
+    color: #b45309;
+  }
+  .badge-error {
+    @apply rounded-full px-2.5 py-0.5 text-xs font-medium;
+    background: var(--color-error-muted);
+    color: #b91c1c;
+  }
+}

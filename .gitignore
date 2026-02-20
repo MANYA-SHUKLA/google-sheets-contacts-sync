@@ -1,0 +1,94 @@
+# =========================
+# Environment & secrets
+# =========================
+.env
+.env.*
+!.env.example
+*.env.local
+*.env.development.local
+*.env.test.local
+*.env.production.local
+
+# =========================
+# Dependencies
+# =========================
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+**/node_modules/
+
+# =========================
+# Backend (Node / Express)
+# =========================
+backend/logs/
+backend/*.log
+backend/npm-debug.log*
+backend/.npm
+backend/.node_repl_history
+backend/dist/
+backend/build/
+backend/coverage/
+backend/.nyc_output/
+
+# =========================
+# Frontend (Next.js)
+# =========================
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.turbo
+frontend/.vercel
+frontend/.swc/
+frontend/next-env.d.ts
+frontend/coverage/
+frontend/.nyc_output/
+
+# =========================
+# IDE & editors
+# =========================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# =========================
+# OS
+# =========================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# =========================
+# Logs & temp
+# =========================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+tmp/
+temp/
+*.tmp
+*.temp
+.cache/
+
+# =========================
+# Misc
+# =========================
+*.pid
+*.seed
+*.pid.lock
+.npm
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+.env.backup
+.env.old
